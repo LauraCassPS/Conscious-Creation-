@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conscious Creation 🕯️</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6EFF4;
+  --dark: #31345E;
+  --accent: #EC9CB0;
+  --heading: #464866;
+  --muted: #C4BCCD;
+  --white: #ffffff;
+  --bdr: rgba(70,72,102,0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  background: #e8e4f0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+.phone {
+  width: 360px;
+  min-height: 700px;
+  border-radius: 40px;
+  border: 10px solid #1a1a1a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+}
+.status-bar { background: var(--dark); color: rgba(255,255,255,0.8); font-size: 11px; padding: 7px 18px 5px; display: flex; justify-content: space-between; flex-shrink: 0; }
+.top-bar { background: var(--dark); color: white; padding: 10px 16px 12px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.app-title { font-size: 19px; font-weight: 400; font-family: 'Syne', sans-serif; color: white; }
+.date-chip { font-size: 11px; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 20px; }
+.screen-body { flex: 1; overflow-y: auto; padding: 14px; scrollbar-width: none; }
+.screen-body::-webkit-scrollbar { display: none; }
+.bottom-nav { display: flex; background: var(--white); border-top: 0.5px solid var(--bdr); flex-shrink: 0; padding-bottom: 4px; }
+.nav-btn { flex: 1; padding: 9px 2px 7px; border: none; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-family: 'Inter', sans-serif; transition: color 0.2s; }
+.nav-btn.active { color: var(--dark); }
+.nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.screen { display: none; flex-direction: column; height: 100%; }
+.screen.active { display: flex; }
+.sec-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 500; margin-bottom: 6px; color: var(--heading); }
+.accent-bar { width: 30px; height: 3px; background: var(--accent); border-radius: 2px; margin-bottom: 12px; }
+
+/* HOME */
+.greeting { font-family: 'Syne', sans-serif; font-size: 23px; font-weight: 400; line-height: 1.25; margin-bottom: 3px; color: var(--heading); }
+.sub { font-size: 12px; color: var(--muted); margin-bottom: 13px; }
+.countdown-block { background: var(--dark); border-radius: 14px; padding: 15px; color: white; margin-bottom: 12px; display: flex; align-items: center; gap: 14px; }
+.cnum { font-family: 'Syne', sans-serif; font-size: 50px; font-weight: 300; line-height: 1; }
+.clabel { font-size: 11px; opacity: 0.7; }
+.cevent { font-size: 14px; font-weight: 500; margin-top: 3px; }
+.phase-strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-bottom: 13px; padding-bottom: 2px; }
+.phase-strip::-webkit-scrollbar { display: none; }
+.mini-p { flex-shrink: 0; background: white; border: 0.5px solid var(--bdr); border-radius: 10px; padding: 8px 11px; text-align: center; min-width: 72px; }
+.mini-p-emoji { font-size: 17px; margin-bottom: 2px; }
+.mini-p-name { font-size: 10px; color: var(--heading); font-family: 'Syne', sans-serif; }
+.mini-p-dates { font-size: 9px; color: var(--muted); margin-top: 2px; }
+.pill-row { display: flex; gap: 6px; margin-bottom: 13px; }
+.pill { flex: 1; background: white; border: 0.5px solid var(--bdr); border-radius: 10px; padding: 10px 4px; text-align: center; cursor: pointer; transition: background 0.15s; }
+.pill:active { background: var(--bg); }
+.pill-icon { font-size: 20px; margin-bottom: 3px; }
+.pill-label { font-size: 10px; color: var(--muted); }
+.intention-card { background: white; border-radius: 12px; border: 0.5px solid var(--bdr); padding: 12px; }
+.int-input { width: 100%; border: 0.5px solid var(--bdr); border-radius: 8px; padding: 9px 11px; font-size: 13px; background: var(--bg); resize: none; min-height: 52px; font-family: 'Inter', sans-serif; outline: none; color: var(--heading); }
+.int-input::placeholder { color: var(--muted); }
+.save-btn { width: 100%; background: var(--dark); color: white; border: none; border-radius: 8px; padding: 10px; font-size: 13px; font-family: 'Syne', sans-serif; cursor: pointer; margin-top: 8px; transition: opacity 0.2s; }
+.save-btn:active { opacity: 0.85; }
+
+/* PHASE CARDS */
+.phase-card { background: white; border-radius: 13px; border: 0.5px solid var(--bdr); margin-bottom: 9px; overflow: hidden; }
+.phase-header { padding: 11px 13px; display: flex; align-items: center; gap: 11px; cursor: pointer; user-select: none; }
+.phase-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.phase-name { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 500; color: var(--heading); }
+.phase-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.phase-bar { height: 2px; background: var(--bg); border-radius: 2px; margin-top: 5px; }
+.phase-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+.phase-chev { color: var(--muted); font-size: 14px; margin-left: auto; transition: transform 0.25s; flex-shrink: 0; }
+.phase-card.open .phase-chev { transform: rotate(180deg); }
+.phase-body { display: none; border-top: 0.5px solid var(--bdr); }
+.phase-card.open .phase-body { display: block; }
+
+/* TABS */
+.ptabs { display: flex; background: var(--bg); border-bottom: 0.5px solid var(--bdr); overflow-x: auto; scrollbar-width: none; }
+.ptabs::-webkit-scrollbar { display: none; }
+.ptab { padding: 8px 13px; font-size: 11px; white-space: nowrap; border: none; background: none; cursor: pointer; color: var(--muted); border-bottom: 2px solid transparent; font-family: 'Inter', sans-serif; flex-shrink: 0; transition: all 0.15s; }
+.ptab.active { color: var(--dark); border-bottom-color: var(--accent); background: white; }
+.ptab-content { display: none; padding: 11px 13px; }
+.ptab-content.active { display: block; }
+
+/* CHECKLIST */
+.cl { list-style: none; }
+.cl li { display: flex; align-items: flex-start; gap: 9px; padding: 8px 0; border-bottom: 0.5px solid var(--bdr); }
+.cl li:last-child { border-bottom: none; }
+.cb { width: 19px; height: 19px; border-radius: 5px; border: 1.5px solid var(--bdr); cursor: pointer; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; background: white; transition: all 0.15s; }
+.cb.done { background: var(--dark); border-color: var(--dark); }
+.cb.done::after { content: ''; width: 9px; height: 5px; border-left: 1.5px solid white; border-bottom: 1.5px solid white; transform: rotate(-45deg) translateY(-1px); display: block; }
+.cl-label { font-size: 13px; line-height: 1.4; cursor: pointer; color: var(--heading); }
+.cl-label.done { color: var(--muted); text-decoration: line-through; }
+.add-row { display: flex; gap: 7px; margin-top: 9px; }
+.add-row input { flex: 1; border: 0.5px solid var(--bdr); border-radius: 8px; padding: 7px 10px; font-size: 13px; font-family: 'Inter', sans-serif; background: var(--bg); outline: none; color: var(--heading); }
+.add-row input::placeholder { color: var(--muted); }
+.add-row input:focus { border-color: var(--accent); }
+.add-row button { background: var(--dark); color: white; border: none; border-radius: 8px; padding: 7px 13px; font-size: 13px; cursor: pointer; font-family: 'Inter', sans-serif; }
+
+/* CHECK-IN */
+.checkin-card { background: white; border-radius: 13px; border: 0.5px solid var(--bdr); padding: 13px; margin-bottom: 11px; }
+.ci-label { font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+.emoji-row { display: flex; gap: 7px; margin-bottom: 12px; }
+.emo-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--bdr); background: white; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
+.emo-btn.sel { border-color: var(--accent); background: #fdf0f4; transform: scale(1.08); }
+.checkin-ta { width: 100%; border: 0.5px solid var(--bdr); border-radius: 9px; padding: 10px 12px; font-size: 13px; font-family: 'Inter', sans-serif; background: var(--bg); resize: none; min-height: 70px; outline: none; color: var(--heading); margin-bottom: 0; }
+.checkin-ta::placeholder { color: var(--muted); }
+.checkin-ta:focus { border-color: var(--accent); }
+
+/* TOOLKIT */
+.tk-card { background: white; border: 0.5px solid var(--bdr); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 12px 13px; margin-bottom: 9px; cursor: pointer; }
+.tk-card.open .tk-body { display: block; }
+.tk-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 500; color: var(--heading); display: flex; align-items: center; justify-content: space-between; }
+.tk-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.tk-body { display: none; margin-top: 11px; padding-top: 11px; border-top: 0.5px solid var(--bdr); }
+.tk-step { display: flex; gap: 10px; margin-bottom: 8px; font-size: 13px; align-items: flex-start; color: var(--heading); }
+.step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: white; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+/* BREATH */
+.breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 8px 0 4px; }
+.breath-circle { width: 110px; height: 110px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 17px; color: var(--dark); margin-bottom: 10px; transition: transform 1s ease, background 1s ease; }
+.breath-circle.inhale { transform: scale(1.2); background: #fdf0f4; }
+.breath-circle.exhale { transform: scale(1); background: white; }
+.breath-circle.hold { transform: scale(1.2); background: var(--bg); }
+.breath-lbl { font-size: 12px; color: var(--muted); text-align: center; }
+.breath-start { background: var(--dark); color: white; border: none; border-radius: 9px; padding: 10px 28px; font-family: 'Syne', sans-serif; font-size: 15px; cursor: pointer; margin-top: 12px; }
+
+/* NOTES */
+.note-card { background: white; border-radius: 11px; border: 0.5px solid var(--bdr); padding: 11px 13px; margin-bottom: 8px; position: relative; }
+.note-date { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.note-text { font-size: 13px; line-height: 1.5; color: var(--heading); }
+.note-del { position: absolute; top: 10px; right: 11px; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 15px; }
+.notes-ta { width: 100%; border: 0.5px solid var(--bdr); border-radius: 9px; padding: 10px 12px; font-size: 13px; font-family: 'Inter', sans-serif; background: white; resize: none; min-height: 72px; outline: none; color: var(--heading); margin-bottom: 9px; }
+.notes-ta:focus { border-color: var(--accent); }
+.notes-ta::placeholder { color: var(--muted); }
+.pin-key { background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 10px; color: white; font-size: 18px; font-family: 'Syne', sans-serif; padding: 14px; cursor: pointer; transition: background 0.15s; }
+.pin-key:active { background: rgba(255,255,255,0.25); }
+.collage-grid { display: grid; gap: 6px; margin-bottom: 4px; }
+.collage-item { border-radius: 10px; overflow: hidden; position: relative; }
+.collage-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(49,52,94,0.75)); padding: 16px 8px 7px; font-size: 11px; color: white; font-family: 'Syne', sans-serif; }
+.collage-del { position: absolute; top: 5px; right: 5px; background: rgba(49,52,94,0.7); border: none; border-radius: 50%; width: 22px; height: 22px; color: white; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tk-section-label { font-family: 'Syne', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.07em; margin: 14px 0 8px; padding-left: 2px; }
+.tk-chev { font-size: 12px; color: var(--muted); float: right; transition: transform 0.25s; }
+.tk-card.open .tk-chev { transform: rotate(180deg); display: inline-block; }
+.tk-tag { display: inline-block; background: var(--bg); border: 0.5px solid var(--bdr); border-radius: 20px; padding: 3px 10px; font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.tk-note { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 8px; line-height: 1.5; padding-top: 8px; border-top: 0.5px solid var(--bdr); }
+.movement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mv-pill { background: var(--bg); border: 0.5px solid var(--bdr); border-radius: 8px; padding: 9px 10px; font-size: 12px; color: var(--heading); cursor: pointer; text-align: center; font-family: 'Inter', sans-serif; transition: all 0.15s; }
+.mv-pill:active, .mv-pill.picked { background: var(--dark); color: white; border-color: var(--dark); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+  <div class="top-bar">
+    <div class="app-title">🕯️ Conscious Creation</div>
+    <div class="date-chip" id="today-chip"></div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="p-home">
+    <div class="screen-body">
+      <div style="height:6px"></div>
+      <div class="greeting" id="greeting">Good morning, Laura</div>
+      <div class="sub">Your conscious move begins in</div>
+      <div class="countdown-block">
+        <div class="cnum" id="cnum">10</div>
+        <div><div class="clabel">days until</div><div class="cevent">✈️ Siem Reap departure</div></div>
+      </div>
+      <div class="phase-strip">
+        <div class="mini-p"><div class="mini-p-emoji">🇰🇭</div><div class="mini-p-name">Siem Reap</div><div class="mini-p-dates">Now → 20 Jun</div></div>
+        <div class="mini-p"><div class="mini-p-emoji">🏖️</div><div class="mini-p-name">Da Nang</div><div class="mini-p-dates">20–27 Jun</div></div>
+        <div class="mini-p"><div class="mini-p-emoji">🇲🇾</div><div class="mini-p-name">KL</div><div class="mini-p-dates">28 Jun → TBC</div></div>
+        <div class="mini-p"><div class="mini-p-emoji">🇮🇪</div><div class="mini-p-name">Dublin</div><div class="mini-p-dates">26 Jul → 13 Aug</div></div>
+        <div class="mini-p"><div class="mini-p-emoji">🇶🇦</div><div class="mini-p-name">Doha</div><div class="mini-p-dates">14 Aug →</div></div>
+      </div>
+      <div class="sec-title">Daily practice</div>
+      <div class="pill-row">
+        <div class="pill" onclick="switchP('toolkit')"><div class="pill-icon">🌬️</div><div class="pill-label">Breathe</div></div>
+        <div class="pill" onclick="switchP('checkin')"><div class="pill-icon">🌡️</div><div class="pill-label">Check in</div></div>
+        <div class="pill" onclick="switchP('toolkit')"><div class="pill-icon">🧰</div><div class="pill-label">Toolkit</div></div>
+        <div class="pill" onclick="switchP('notes')"><div class="pill-icon">📝</div><div class="pill-label">Notes</div></div>
+      </div>
+      <div class="sec-title">Today's intention</div>
+      <div class="intention-card">
+        <textarea class="int-input" id="intention-txt" placeholder="What are you consciously creating today?"></textarea>
+        <button class="save-btn" onclick="saveIntention()">Save intention</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNEY -->
+  <div class="screen" id="p-journey">
+    <div class="screen-body">
+      <div style="height:6px"></div>
+      <div class="sec-title">The Journey 🗺️</div>
+      <div class="accent-bar"></div>
+
+      <div class="phase-card" id="pc-sr">
+        <div class="phase-header" onclick="togglePhase('pc-sr')">
+          <div class="phase-dot" style="background:#f0ecf5">🇰🇭</div>
+          <div style="flex:1"><div class="phase-name">Siem Reap</div><div class="phase-dates">Now → 20 June 2026</div><div class="phase-bar"><div class="phase-fill" style="width:60%"></div></div></div>
+          <div class="phase-chev">⌄</div>
+        </div>
+        <div class="phase-body">
+          <div class="ptabs"><button class="ptab active" onclick="tab('sr','todo',this)">✅ To do</button><button class="ptab" onclick="tab('sr','pack',this)">📦 Pack</button><button class="ptab" onclick="tab('sr','admin',this)">🏥 Admin</button></div>
+          <div class="ptab-content active" id="sr-todo"><ul class="cl" id="list-sr-todo"></ul><div class="add-row"><input id="i-sr-todo" placeholder="Add task..."><button onclick="add('sr-todo','i-sr-todo')">+</button></div></div>
+          <div class="ptab-content" id="sr-pack"><ul class="cl" id="list-sr-pack"></ul><div class="add-row"><input id="i-sr-pack" placeholder="Add item..."><button onclick="add('sr-pack','i-sr-pack')">+</button></div></div>
+          <div class="ptab-content" id="sr-admin"><ul class="cl" id="list-sr-admin"></ul><div class="add-row"><input id="i-sr-admin" placeholder="Add task..."><button onclick="add('sr-admin','i-sr-admin')">+</button></div></div>
+        </div>
+      </div>
+
+      <div class="phase-card" id="pc-dn">
+        <div class="phase-header" onclick="togglePhase('pc-dn')">
+          <div class="phase-dot" style="background:#fdf0f4">🏖️</div>
+          <div style="flex:1"><div class="phase-name">Da Nang</div><div class="phase-dates">20–27 June 2026</div><div class="phase-bar"><div class="phase-fill" style="width:0%"></div></div></div>
+          <div class="phase-chev">⌄</div>
+        </div>
+        <div class="phase-body">
+          <div class="ptabs"><button class="ptab active" onclick="tab('dn','todo',this)">✅ To do</button><button class="ptab" onclick="tab('dn','rest',this)">🌊 Rest</button><button class="ptab" onclick="tab('dn','body',this)">🏃 Body</button></div>
+          <div class="ptab-content active" id="dn-todo"><ul class="cl" id="list-dn-todo"></ul><div class="add-row"><input id="i-dn-todo" placeholder="Add task..."><button onclick="add('dn-todo','i-dn-todo')">+</button></div></div>
+          <div class="ptab-content" id="dn-rest"><ul class="cl" id="list-dn-rest"></ul><div class="add-row"><input id="i-dn-rest" placeholder="Rest intention..."><button onclick="add('dn-rest','i-dn-rest')">+</button></div></div>
+          <div class="ptab-content" id="dn-body"><ul class="cl" id="list-dn-body"></ul><div class="add-row"><input id="i-dn-body" placeholder="Movement or food..."><button onclick="add('dn-body','i-dn-body')">+</button></div></div>
+        </div>
+      </div>
+
+      <div class="phase-card" id="pc-kl">
+        <div class="phase-header" onclick="togglePhase('pc-kl')">
+          <div class="phase-dot" style="background:#eeeef6">🇲🇾</div>
+          <div style="flex:1"><div class="phase-name">Kuala Lumpur</div><div class="phase-dates">28 June → TBC</div><div class="phase-bar"><div class="phase-fill" style="width:0%"></div></div></div>
+          <div class="phase-chev">⌄</div>
+        </div>
+        <div class="phase-body">
+          <div class="ptabs"><button class="ptab active" onclick="tab('kl','todo',this)">✅ To do</button><button class="ptab" onclick="tab('kl','stuff',this)">📦 Stuff</button><button class="ptab" onclick="tab('kl','admin',this)">🏥 Admin</button></div>
+          <div class="ptab-content active" id="kl-todo"><ul class="cl" id="list-kl-todo"></ul><div class="add-row"><input id="i-kl-todo" placeholder="Add task..."><button onclick="add('kl-todo','i-kl-todo')">+</button></div></div>
+          <div class="ptab-content" id="kl-stuff"><ul class="cl" id="list-kl-stuff"></ul><div class="add-row"><input id="i-kl-stuff" placeholder="Item to decide..."><button onclick="add('kl-stuff','i-kl-stuff')">+</button></div></div>
+          <div class="ptab-content" id="kl-admin"><ul class="cl" id="list-kl-admin"></ul><div class="add-row"><input id="i-kl-admin" placeholder="Add task..."><button onclick="add('kl-admin','i-kl-admin')">+</button></div></div>
+        </div>
+      </div>
+
+      <div class="phase-card" id="pc-dub">
+        <div class="phase-header" onclick="togglePhase('pc-dub')">
+          <div class="phase-dot" style="background:#f6eff4">🇮🇪</div>
+          <div style="flex:1"><div class="phase-name">Dublin</div><div class="phase-dates">~26 Jul → 13 Aug 2026</div><div class="phase-bar"><div class="phase-fill" style="width:0%"></div></div></div>
+          <div class="phase-chev">⌄</div>
+        </div>
+        <div class="phase-body">
+          <div class="ptabs"><button class="ptab active" onclick="tab('dub','todo',this)">✅ To do</button><button class="ptab" onclick="tab('dub','admin',this)">🏥 Admin</button><button class="ptab" onclick="tab('dub','people',this)">💛 People</button></div>
+          <div class="ptab-content active" id="dub-todo"><ul class="cl" id="list-dub-todo"></ul><div class="add-row"><input id="i-dub-todo" placeholder="Add task..."><button onclick="add('dub-todo','i-dub-todo')">+</button></div></div>
+          <div class="ptab-content" id="dub-admin"><ul class="cl" id="list-dub-admin"></ul><div class="add-row"><input id="i-dub-admin" placeholder="Add task..."><button onclick="add('dub-admin','i-dub-admin')">+</button></div></div>
+          <div class="ptab-content" id="dub-people"><ul class="cl" id="list-dub-people"></ul><div class="add-row"><input id="i-dub-people" placeholder="Who to see..."><button onclick="add('dub-people','i-dub-people')">+</button></div></div>
+        </div>
+      </div>
+
+      <div class="phase-card" id="pc-doha">
+        <div class="phase-header" onclick="togglePhase('pc-doha')">
+          <div class="phase-dot" style="background:#eeeef6">🇶🇦</div>
+          <div style="flex:1"><div class="phase-name">Doha / Mesaieed</div><div class="phase-dates">14 Aug → Start 16 Aug</div><div class="phase-bar"><div class="phase-fill" style="width:0%"></div></div></div>
+          <div class="phase-chev">⌄</div>
+        </div>
+        <div class="phase-body">
+          <div class="ptabs"><button class="ptab active" onclick="tab('doha','todo',this)">✅ To do</button><button class="ptab" onclick="tab('doha','admin',this)">🏥 Admin</button><button class="ptab" onclick="tab('doha','landing',this)">🏠 Landing</button></div>
+          <div class="ptab-content active" id="doha-todo"><ul class="cl" id="list-doha-todo"></ul><div class="add-row"><input id="i-doha-todo" placeholder="Add task..."><button onclick="add('doha-todo','i-doha-todo')">+</button></div></div>
+          <div class="ptab-content" id="doha-admin"><ul class="cl" id="list-doha-admin"></ul><div class="add-row"><input id="i-doha-admin" placeholder="Add task..."><button onclick="add('doha-admin','i-doha-admin')">+</button></div></div>
+          <div class="ptab-content" id="doha-landing"><ul class="cl" id="list-doha-landing"></ul><div class="add-row"><input id="i-doha-landing" placeholder="Landing prep..."><button onclick="add('doha-landing','i-doha-landing')">+</button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK-IN -->
+  <div class="screen" id="p-checkin">
+    <div class="screen-body">
+      <div style="height:6px"></div>
+      <div class="sec-title">Daily check-in 🌡️</div>
+      <div class="accent-bar"></div>
+      <div class="checkin-card">
+        <div class="ci-label">🌬️ Breath and nervous system</div>
+        <div class="emoji-row">
+          <div class="emo-btn" data-g="breath" onclick="pick(this)">😌</div>
+          <div class="emo-btn" data-g="breath" onclick="pick(this)">🙂</div>
+          <div class="emo-btn" data-g="breath" onclick="pick(this)">😬</div>
+          <div class="emo-btn" data-g="breath" onclick="pick(this)">😤</div>
+        </div>
+        <div class="ci-label">🏃 Body and energy</div>
+        <div class="emoji-row">
+          <div class="emo-btn" data-g="body" onclick="pick(this)">💪</div>
+          <div class="emo-btn" data-g="body" onclick="pick(this)">🙂</div>
+          <div class="emo-btn" data-g="body" onclick="pick(this)">😴</div>
+          <div class="emo-btn" data-g="body" onclick="pick(this)">🤕</div>
+        </div>
+        <div class="ci-label">💭 Inner world</div>
+        <div class="emoji-row">
+          <div class="emo-btn" data-g="inner" onclick="pick(this)">✨</div>
+          <div class="emo-btn" data-g="inner" onclick="pick(this)">🌀</div>
+          <div class="emo-btn" data-g="inner" onclick="pick(this)">🌧️</div>
+          <div class="emo-btn" data-g="inner" onclick="pick(this)">⚡</div>
+        </div>
+        <div class="ci-label">🍽️ Nourishment</div>
+        <div class="emoji-row">
+          <div class="emo-btn" data-g="food" onclick="pick(this)">🥗</div>
+          <div class="emo-btn" data-g="food" onclick="pick(this)">🍜</div>
+          <div class="emo-btn" data-g="food" onclick="pick(this)">😅</div>
+          <div class="emo-btn" data-g="food" onclick="pick(this)">🍕</div>
+        </div>
+        <textarea class="checkin-ta" id="ci-notes" placeholder="Any notes, what came up today..."></textarea>
+        <button class="save-btn" style="margin-top:9px" onclick="saveCheckin()">Save today's check-in</button>
+      </div>
+      <div id="ci-history"></div>
+    </div>
+  </div>
+
+  <!-- TOOLKIT -->
+  <div class="screen" id="p-toolkit">
+    <div class="screen-body">
+      <div style="height:6px"></div>
+      <div class="sec-title">Toolkit 🧰</div>
+      <div class="accent-bar"></div>
+
+      <!-- SECTION: BREATHWORK -->
+      <div class="tk-section-label">🌬️ BREATHWORK</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Physiological sigh <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Fastest reset · acute anxiety, panic edge</div>
+        <div class="tk-body">
+          <div class="tk-tag">30 seconds · do 1–3 rounds</div>
+          <div class="tk-step"><div class="step-num">1</div><div>Breathe in deeply through the nose</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>At the top, take one extra short sniff to fully inflate the lungs</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Long slow exhale through the mouth until empty</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Repeat 1–3 times. That is enough.</div></div>
+          <div class="tk-note">Stanford research: this pattern produced the biggest mood improvement and fastest nervous system drop of any technique tested.</div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Box breathing (4-4-4-4) <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Focus and composure · pre-task, pre-meeting</div>
+        <div class="tk-body">
+          <div class="tk-tag">2–4 minutes · animated guide below</div>
+          <div class="breath-wrap">
+            <div class="breath-circle" id="bc-box">Begin</div>
+            <div class="breath-lbl" id="bl-box">Press start to begin</div>
+          </div>
+          <button class="breath-start" id="bs-box" onclick="startBreathTech(event,'box')">Start</button>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">4-7-8 breathing <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Sleep and deep calm · wind-down, after conflict</div>
+        <div class="tk-body">
+          <div class="tk-tag">4 minutes · activates vagus nerve</div>
+          <div class="breath-wrap">
+            <div class="breath-circle" id="bc-478">Begin</div>
+            <div class="breath-lbl" id="bl-478">Press start to begin</div>
+          </div>
+          <button class="breath-start" id="bs-478" onclick="startBreathTech(event,'478')">Start</button>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Coherent breathing (5-5) <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Sustained calm · HRV, daily baseline practice</div>
+        <div class="tk-body">
+          <div class="tk-tag">5–10 minutes · gentle, can do anytime</div>
+          <div class="breath-wrap">
+            <div class="breath-circle" id="bc-coherent">Begin</div>
+            <div class="breath-lbl" id="bl-coherent">Press start to begin</div>
+          </div>
+          <button class="breath-start" id="bs-coherent" onclick="startBreathTech(event,'coherent')">Start</button>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Energising breath <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Morning activation · flat energy, low motivation</div>
+        <div class="tk-body">
+          <div class="tk-tag">1–2 minutes · do seated, never near water</div>
+          <div class="tk-step"><div class="step-num">1</div><div>Sit up tall. Take 20 quick deep inhales through the nose, letting the exhale release naturally</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>After the last exhale, hold the breath out for as long as comfortable</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Take one deep breath in, hold for 10 seconds, release</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Repeat 2–3 rounds. Stop if dizzy.</div></div>
+          <div class="tk-note">Based on Wim Hof principles. Activates the sympathetic nervous system. Do in the morning, not before bed.</div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Alternate nostril (Nadi Shodhana) <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Balance and clarity · decision fatigue, scattered mind</div>
+        <div class="tk-body">
+          <div class="tk-tag">3–5 minutes · ancient pranayama</div>
+          <div class="tk-step"><div class="step-num">1</div><div>Close right nostril with thumb. Inhale slowly through left nostril for 4 counts</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>Close both nostrils. Hold for 4 counts</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Release right nostril. Exhale slowly for 4 counts</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Inhale through right nostril for 4 counts</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>Close both. Hold 4. Exhale through left. That is one round.</div></div>
+          <div class="tk-note">Balances left and right brain hemispheres. Good before important decisions or creative work.</div>
+        </div>
+      </div>
+
+      <!-- SECTION: GROUNDING -->
+      <div class="tk-section-label" style="margin-top:6px">🌿 GROUNDING</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Feet on the earth <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Roots down · spinning, unmoored, mid-transition</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div>Sit or stand. Both feet flat on the floor.</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>Press down slowly and deliberately. Feel the floor push back.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Notice the temperature. The texture. The weight of your body being held.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Let your breath slow to match the steadiness beneath you.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>Stay here for 5 slow breaths. You are held.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Above and below <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Roots and light · disconnected, grief, big change</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div>Close your eyes. Feet flat, spine tall but soft.</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>On the inhale, imagine roots growing down from your feet, deep into the earth below you.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>On the exhale, imagine light entering at the crown of your head, soft and warm.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>With each breath: roots go deeper, light goes further in.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>You are held from below and supported from above. Stay for 6 breaths.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Ball of light <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Protection and containment · overwhelmed, unsafe, exposed</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div>Close your eyes. Place one hand on your chest.</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>Imagine a small ball of soft white or blue light at the centre of your chest.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>With each inhale, breathe the ball bigger. With each exhale, let it settle and strengthen.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Let it expand until it surrounds your whole body, a few inches beyond your skin.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>You are inside it. It is yours. Nothing enters that you don't invite. Rest here.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Calling in protection <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Invocation · before hard conversations, travel days, uncertainty</div>
+        <div class="tk-body">
+          <div class="tk-note" style="margin-bottom:10px">Say this aloud or silently. Change the words to yours.</div>
+          <div style="background:var(--bg);border-radius:10px;padding:12px;font-size:13px;color:var(--heading);line-height:1.7;font-style:italic">"I am protected, held, and guided. I move through this day with clarity and ease. I am open to what is for me and closed to what is not. I am safe."</div>
+          <div class="tk-note" style="margin-top:10px">You can also call in a person, an ancestor, a guide, or simply your own higher self. Whatever feels true for you.</div>
+        </div>
+      </div>
+
+      <!-- SECTION: WHEN TRIGGERED -->
+      <div class="tk-section-label" style="margin-top:6px">⚡ WHEN TRIGGERED</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Peter Crone process <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Story dissolution · 7 steps</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div>Pause. Notice you are activated. Name it: "I am triggered."</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>Locate it in your body. Where is the sensation? Chest, throat, belly?</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Breathe into that place. Don't try to change it. Just be with it.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Ask: what is the story I am telling right now?</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>Is this adult Laura or child Laura? Whose pain is this, really?</div></div>
+          <div class="tk-step"><div class="step-num">6</div><div>The story is not the truth. It is a learned response. You are safe now.</div></div>
+          <div class="tk-step"><div class="step-num">7</div><div>Declare what you are choosing instead, from the present moment.</div></div>
+        </div>
+      </div>
+
+      <!-- SECTION: AuDHD TOOLS -->
+      <div class="tk-section-label" style="margin-top:6px">🧠 AuDHD TOOLS</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Can't start · task initiation <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">When you're frozen before beginning</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div><strong>Name the one physical action</strong> — not "work on X" but "open the file" or "write one sentence"</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div><strong>5-minute deal</strong> — commit to only 5 minutes. Set a timer. You can stop at 5.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div><strong>10-second burst</strong> — 10 jumping jacks or shake your whole body. Dopamine and norepinephrine kick in immediately.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div><strong>Body doubling</strong> — open a silent video call, go to a café, or text someone your plan. External presence scaffolds the prefrontal cortex.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div><strong>Environment first</strong> — set up the physical space before you try to start. Clear the table, open the right tab, make the drink.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Spinning · overthinking <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">When the brain won't stop looping</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div><strong>Brain dump</strong> — everything out of your head onto paper or a note. Untimed, uncurated. Just empty it.</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div><strong>The parking lot</strong> — for thoughts that aren't for right now, write them in a separate place and tell your brain they're safe there.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div><strong>One thing visible</strong> — physically close everything else. One tab, one task, one thing in front of you.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div><strong>Physiological sigh</strong> — 2–3 double inhales with long exhales. Interrupts the loop at the nervous system level.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div><strong>Ask: is this solvable right now?</strong> If yes, do the one next step. If no, write it down and consciously set it aside.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Time blindness <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">When time disappears or feels abstract</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div><strong>Anchor the day</strong> — name 2–3 fixed points (morning, midday, evening) and plan around those only</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div><strong>Visual timer</strong> — use a countdown you can see, not a clock. Time Timers or a phone timer on screen.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div><strong>Transition warnings</strong> — set a 5-minute alert before switching tasks. Your brain needs the heads-up.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div><strong>Time block don't to-do list</strong> — assign tasks to specific time slots. An open list with no time attached is invisible to an ADHD brain.</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div><strong>The double estimate</strong> — whatever you think it will take, double it. Then plan.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Distraction spiral <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">When you've lost the thread</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div><strong>No shame reset</strong> — notice without judgment. "I got distracted. That's information, not failure."</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div><strong>One-sentence re-entry</strong> — write: "I was working on X. The next action is Y." Read it. Start.</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div><strong>Phone out of reach</strong> — not face down, out of the room. Visibility is enough to pull attention.</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div><strong>Dopamine menu</strong> — keep a short list of quick legitimate hits for when you're flat: a walk, a song, a snack, 5 minutes of something creative.</div></div>
+        </div>
+      </div>
+
+      <div class="tk-card" id="dopamine-menu-card" onclick="toggleTk(this)">
+        <div class="tk-title">My dopamine menu <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Quick legitimate hits when flat or stuck</div>
+        <div class="tk-body">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Add your own. These are the things that genuinely help, not the ones that spiral.</div>
+          <div id="dopamine-list"></div>
+          <div class="add-row" style="margin-top:8px">
+            <input id="dop-input" placeholder="e.g. 10 min walk, favourite song...">
+            <button onclick="addDopamine(event)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: MOVEMENT -->
+      <div class="tk-section-label" style="margin-top:6px">🏃 MOVEMENT BREAKS</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">2-minute reset <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Every 45–60 min · mid-task, stuck, foggy</div>
+        <div class="tk-body">
+          <div class="tk-tag">Pick one. Do it now.</div>
+          <div class="movement-grid" id="movement-grid">
+            <div class="mv-pill" onclick="pickMove(this)">10 jumping jacks</div>
+            <div class="mv-pill" onclick="pickMove(this)">Shake it out 30s</div>
+            <div class="mv-pill" onclick="pickMove(this)">Walk to window</div>
+            <div class="mv-pill" onclick="pickMove(this)">Neck + shoulder rolls</div>
+            <div class="mv-pill" onclick="pickMove(this)">10 squats</div>
+            <div class="mv-pill" onclick="pickMove(this)">Dance to one song</div>
+            <div class="mv-pill" onclick="pickMove(this)">Arms overhead stretch</div>
+            <div class="mv-pill" onclick="pickMove(this)">Cat-cow 5 breaths</div>
+          </div>
+          <div id="move-picked" style="display:none;margin-top:10px;background:var(--dark);border-radius:10px;padding:10px 12px;color:white;font-size:13px;font-family:'Syne',sans-serif;text-align:center"></div>
+        </div>
+      </div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Morning wake-up sequence <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">10 minutes to start the body before the day starts</div>
+        <div class="tk-body">
+          <div class="tk-step"><div class="step-num">1</div><div>Neck rolls, slow, 5 each side</div></div>
+          <div class="tk-step"><div class="step-num">2</div><div>Shoulder rolls forward and back, 10 each</div></div>
+          <div class="tk-step"><div class="step-num">3</div><div>Cat-cow, 10 slow breaths</div></div>
+          <div class="tk-step"><div class="step-num">4</div><div>Child's pose, hold 1 minute</div></div>
+          <div class="tk-step"><div class="step-num">5</div><div>10 bodyweight squats</div></div>
+          <div class="tk-step"><div class="step-num">6</div><div>Shake the whole body, 30 seconds</div></div>
+          <div class="tk-step"><div class="step-num">7</div><div>Stand still. Three deep breaths. Name one thing you are grateful for.</div></div>
+        </div>
+      </div>
+
+      <!-- SECTION: JOURNEY TO WELLNESS -->
+      <div class="tk-section-label" style="margin-top:6px">🌱 JOURNEY TO WELLNESS</div>
+
+      <div class="tk-card" onclick="toggleTk(this)">
+        <div class="tk-title">Your materials <span class="tk-chev">⌄</span></div>
+        <div class="tk-sub">Coming soon · share your content to populate this</div>
+        <div class="tk-body"><p style="font-size:13px;color:var(--muted);font-style:italic">Share your Journey to Wellness content and it goes here.</p></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PIN LOCK OVERLAY for Vision -->
+  <div id="pin-overlay" style="display:none;position:absolute;inset:0;background:var(--dark);z-index:50;flex-direction:column;align-items:center;justify-content:center;border-radius:32px">
+    <div style="font-size:32px;margin-bottom:8px">🔒</div>
+    <div style="font-family:'Syne',sans-serif;font-size:20px;color:white;margin-bottom:6px">Vision Board</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:28px" id="pin-msg">Enter your PIN</div>
+    <div style="display:flex;gap:10px;margin-bottom:28px" id="pin-dots">
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd0"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd1"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd2"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd3"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:220px">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" onclick="pinPress('clear')" style="font-size:11px;color:rgba(255,255,255,0.5)">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" onclick="pinPress('back')" style="font-size:18px">⌫</button>
+    </div>
+    <div style="margin-top:20px;font-size:12px;color:rgba(255,255,255,0.35)" id="pin-set-hint"></div>
+  </div>
+
+  <!-- MANIFESTATION BOARD -->
+  <div class="screen" id="p-manifest" style="position:relative">
+    <div id="pin-overlay" style="display:none;position:absolute;inset:0;background:var(--dark);z-index:50;flex-direction:column;align-items:center;justify-content:center;border-radius:32px">
+      <div style="font-size:32px;margin-bottom:8px">🔒</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;color:white;margin-bottom:6px">Vision Board</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:28px" id="pin-msg">Enter your PIN</div>
+      <div style="display:flex;gap:10px;margin-bottom:28px">
+        <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd0"></div>
+        <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd1"></div>
+        <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd2"></div>
+        <div style="width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.4)" id="pd3"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:220px">
+        <button class="pin-key" onclick="pinPress('1')">1</button>
+        <button class="pin-key" onclick="pinPress('2')">2</button>
+        <button class="pin-key" onclick="pinPress('3')">3</button>
+        <button class="pin-key" onclick="pinPress('4')">4</button>
+        <button class="pin-key" onclick="pinPress('5')">5</button>
+        <button class="pin-key" onclick="pinPress('6')">6</button>
+        <button class="pin-key" onclick="pinPress('7')">7</button>
+        <button class="pin-key" onclick="pinPress('8')">8</button>
+        <button class="pin-key" onclick="pinPress('9')">9</button>
+        <button class="pin-key" onclick="pinPress('clear')" style="font-size:11px;color:rgba(255,255,255,0.5)">CLR</button>
+        <button class="pin-key" onclick="pinPress('0')">0</button>
+        <button class="pin-key" onclick="pinPress('back')" style="font-size:18px">⌫</button>
+      </div>
+      <div style="margin-top:18px;font-size:12px;color:rgba(255,255,255,0.35)" id="pin-set-hint"></div>
+    </div>
+
+    <div class="screen-body" id="manifest-content">
+      <div style="height:6px"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <div class="sec-title" style="margin-bottom:0">Vision Board ✨</div>
+        <button onclick="lockManifest()" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted)">🔒</button>
+      </div>
+      <div class="accent-bar"></div>
+
+      <div style="background:var(--dark);border-radius:14px;padding:14px;margin-bottom:14px">
+        <div style="font-family:'Syne',sans-serif;font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px;letter-spacing:0.06em">MY NEXT CHAPTER</div>
+        <div style="font-family:'Syne',sans-serif;font-size:19px;color:white;font-weight:400;line-height:1.35" id="main-intention-display">I am consciously creating a life of purpose, presence, and possibility.</div>
+        <div style="margin-top:10px;display:flex;gap:6px">
+          <input id="main-int-input" placeholder="Edit your core intention..." style="flex:1;border:0.5px solid rgba(255,255,255,0.2);border-radius:8px;padding:7px 10px;font-size:12px;background:rgba(255,255,255,0.1);color:white;font-family:'Inter',sans-serif;outline:none">
+          <button onclick="saveMainIntention()" style="background:var(--accent);color:white;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-family:'Syne',sans-serif;cursor:pointer;white-space:nowrap">Set</button>
+        </div>
+      </div>
+
+      <div style="font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:0.06em">MOOD BOARD</div>
+      <div id="collage-grid" style="margin-bottom:8px"></div>
+      <div style="display:flex;gap:7px;margin-bottom:16px;align-items:center">
+        <button onclick="document.getElementById('img-upload').click()" style="flex:1;background:white;border:1.5px dashed var(--accent);border-radius:10px;padding:10px;font-size:12px;color:var(--accent);font-family:'Syne',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+          <span style="font-size:18px">📷</span> Add image
+        </button>
+        <input type="file" id="img-upload" accept="image/*" style="display:none" onchange="addCollageImage(this)">
+        <input id="img-caption-input" placeholder="Optional caption..." style="flex:1;border:0.5px solid var(--bdr);border-radius:8px;padding:9px 11px;font-size:12px;background:white;font-family:'Inter',sans-serif;outline:none;color:var(--heading)">
+      </div>
+
+      <div style="font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:0.06em">I AM BECOMING</div>
+      <div id="affirmations-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"></div>
+      <div style="display:flex;gap:7px;margin-bottom:16px">
+        <input id="aff-input" placeholder="Add an affirmation..." style="flex:1;border:0.5px solid var(--bdr);border-radius:8px;padding:8px 11px;font-size:13px;background:white;font-family:'Inter',sans-serif;outline:none;color:var(--heading)">
+        <button onclick="addAffirmation()" style="background:var(--dark);color:white;border:none;border-radius:8px;padding:8px 13px;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif">+</button>
+      </div>
+
+      <div style="font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:0.06em">I AM CALLING IN</div>
+      <div id="callin-grid" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px"></div>
+      <div style="display:flex;gap:7px;margin-bottom:16px">
+        <input id="callin-input" placeholder="What are you calling in?" style="flex:1;border:0.5px solid var(--bdr);border-radius:8px;padding:8px 11px;font-size:13px;background:white;font-family:'Inter',sans-serif;outline:none;color:var(--heading)">
+        <button onclick="addCallin()" style="background:var(--dark);color:white;border:none;border-radius:8px;padding:8px 13px;font-size:13px;cursor:pointer;font-family:'Syne',sans-serif">+</button>
+      </div>
+
+      <div style="font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:0.06em">NOTES FROM THE FIELD</div>
+      <div id="manifest-notes" style="margin-bottom:10px"></div>
+      <div style="background:white;border:0.5px solid var(--bdr);border-radius:12px;padding:11px;margin-bottom:20px">
+        <textarea id="manifest-note-input" placeholder="A thought, a sign, something you noticed..." style="width:100%;border:none;background:none;font-size:13px;font-family:'Inter',sans-serif;resize:none;min-height:58px;outline:none;color:var(--heading)"></textarea>
+        <button onclick="addManifestNote()" style="background:var(--dark);color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-family:'Syne',sans-serif;cursor:pointer;width:100%;margin-top:6px">Save note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="screen" id="p-notes">
+    <div class="screen-body">
+      <div style="height:6px"></div>
+      <div class="sec-title">Notes 📝</div>
+      <div class="accent-bar"></div>
+      <textarea class="notes-ta" id="new-note" placeholder="Whatever is on your mind..."></textarea>
+      <button class="save-btn" style="margin-bottom:14px" onclick="saveNote()">Save note</button>
+      <div id="notes-list"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nb-home" onclick="switchP('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
+    </button>
+    <button class="nav-btn" id="nb-journey" onclick="switchP('journey')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Journey
+    </button>
+    <button class="nav-btn" id="nb-checkin" onclick="switchP('checkin')">
+      <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Check-in
+    </button>
+    <button class="nav-btn" id="nb-toolkit" onclick="switchP('toolkit')">
+      <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>Toolkit
+    </button>
+    <button class="nav-btn" id="nb-manifest" onclick="switchP('manifest')">
+      <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Vision
+    </button>
+    <button class="nav-btn" id="nb-notes" onclick="switchP('notes')">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Notes
+    </button>
+  </nav>
+</div>
+
+<script>
+const D = {};
+function g(k){ return D[k]||(D[k]=[]); }
+function s(k,v){ D[k]=v; }
+
+function togglePhase(id){ document.getElementById(id).classList.toggle('open'); }
+
+function tab(phase, t, btn) {
+  const body = btn.closest('.phase-body');
+  body.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));
+  body.querySelectorAll('.ptab-content').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(phase+'-'+t).classList.add('active');
+}
+
+function toggleTk(card){ card.classList.toggle('open'); }
+
+function render(key) {
+  const el = document.getElementById('list-'+key); if(!el) return;
+  el.innerHTML = g(key).map((item,i)=>`<li><div class="cb ${item.done?'done':''}" onclick="toggle('${key}',${i})"></div><span class="cl-label ${item.done?'done':''}" onclick="toggle('${key}',${i})">${item.text}</span></li>`).join('');
+}
+function toggle(key,i){ g(key)[i].done=!g(key)[i].done; render(key); }
+function add(key,inputId){
+  const inp=document.getElementById(inputId), text=inp.value.trim();
+  if(!text) return;
+  g(key).push({text,done:false}); render(key); inp.value='';
+}
+
+const seed = {
+  'sr-todo':['Book Da Nang accommodation','Sort farewell dinner','Cancel utilities','Back up laptop'],
+  'sr-pack':['Donate clothes','Ship art prints','Pack carry-on essentials'],
+  'sr-admin':['Cancel gym membership','Close local bank account'],
+  'dn-todo':['Long walk on the beach','Sleep in','Book a massage'],
+  'dn-rest':['No alarms for 3 days','One long meal per day','Read for pleasure'],
+  'dn-body':['Daily swim or walk','Eat well, no rushing'],
+  'kl-todo':['Clear storage unit','Visit shipping company','Catch up with friends'],
+  'kl-stuff':['Fabric rolls (sell?)','Books (donate or ship)','Winter coat (keep for Dublin)'],
+  'kl-admin':['Sort shipping quotes','Close Malaysian accounts'],
+  'dub-todo':['GP appointment','Dentist','Sort Qatar visa docs','See family'],
+  'dub-admin':['Irish bank check','Medical records','Phone plan for Qatar'],
+  'dub-people':['Mum and Dad','Niamh','Maria','Caitriona'],
+  'doha-todo':['Airport transfer','Get local SIM','School liaison contact'],
+  'doha-admin':['Qatar ID process','Open local bank account','Health insurance docs'],
+  'doha-landing':['Temporary accommodation sorted','Explore Mesaieed','Buy essentials for apartment']
+};
+Object.entries(seed).forEach(([k,items])=>{ D[k]=items.map(t=>({text:t,done:false})); render(k); });
+
+function pick(btn) {
+  const g=btn.dataset.g;
+  btn.closest('.emoji-row').querySelectorAll('.emo-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function saveCheckin(){
+  const notes=document.getElementById('ci-notes').value.trim();
+  const entry={date:new Date().toISOString(),notes};
+  const hist=g('checkins'); hist.unshift(entry); s('checkins',hist.slice(0,30));
+  document.getElementById('ci-notes').value='';
+  document.querySelectorAll('.emo-btn').forEach(b=>b.classList.remove('sel'));
+  renderCheckins();
+  alert('Check-in saved ✓');
+}
+function renderCheckins(){
+  const el=document.getElementById('ci-history'); if(!el) return;
+  const hist=g('checkins').slice(0,3);
+  el.innerHTML=hist.length?'<div class="sec-title" style="margin-top:14px;margin-bottom:8px">Recent</div>'+hist.map(e=>`<div class="note-card"><div class="note-date">${new Date(e.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div>${e.notes?`<div class="note-text">${e.notes}</div>`:''}</div>`).join(''):'';
+}
+
+function saveNote(){
+  const text=document.getElementById('new-note').value.trim(); if(!text) return;
+  const notes=g('notes'); notes.unshift({date:new Date().toISOString(),text}); s('notes',notes.slice(0,50));
+  document.getElementById('new-note').value=''; renderNotes();
+}
+function deleteNote(i){ const notes=g('notes'); notes.splice(i,1); s('notes',notes); renderNotes(); }
+function renderNotes(){
+  const el=document.getElementById('notes-list'); if(!el) return;
+  el.innerHTML=g('notes').map((n,i)=>`<div class="note-card"><button class="note-del" onclick="deleteNote(${i})">✕</button><div class="note-date">${new Date(n.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div><div class="note-text">${n.text.replace(/\n/g,'<br>')}</div></div>`).join('');
+}
+
+function saveIntention(){ const t=document.getElementById('intention-txt').value.trim(); if(!t) return; alert('Intention set ✓'); }
+
+function saveMainIntention(){
+  const t=document.getElementById('main-int-input').value.trim(); if(!t) return;
+  document.getElementById('main-intention-display').textContent=t;
+  document.getElementById('main-int-input').value='';
+}
+
+// PIN LOCK
+let pinEntry='', pinUnlocked=false, pinMode='enter';
+const DEMO_PIN='1234';
+
+function lockManifest(){
+  pinUnlocked=false; pinEntry='';
+  showPinOverlay();
+}
+
+function showPinOverlay(){
+  const overlay=document.getElementById('pin-overlay');
+  const content=document.getElementById('manifest-content');
+  overlay.style.display='flex';
+  content.style.visibility='hidden';
+  const stored=D['user-pin'];
+  if(!stored){ pinMode='set'; document.getElementById('pin-msg').textContent='Set a 4-digit PIN'; document.getElementById('pin-set-hint').textContent='You can change this anytime'; }
+  else { pinMode='enter'; document.getElementById('pin-msg').textContent='Enter your PIN'; document.getElementById('pin-set-hint').textContent=''; }
+  updateDots();
+}
+
+function hidePinOverlay(){
+  document.getElementById('pin-overlay').style.display='none';
+  document.getElementById('manifest-content').style.visibility='visible';
+  pinEntry=''; updateDots();
+}
+
+function updateDots(){
+  for(let i=0;i<4;i++){
+    const d=document.getElementById('pd'+i);
+    if(d){ d.style.background=i<pinEntry.length?'white':'transparent'; }
+  }
+}
+
+function pinPress(val){
+  if(val==='clear'){ pinEntry=''; updateDots(); return; }
+  if(val==='back'){ pinEntry=pinEntry.slice(0,-1); updateDots(); return; }
+  if(pinEntry.length>=4) return;
+  pinEntry+=val; updateDots();
+  if(pinEntry.length===4){
+    setTimeout(()=>{
+      if(pinMode==='set'){
+        D['user-pin']=pinEntry; pinEntry=''; pinMode='enter';
+        document.getElementById('pin-msg').textContent='PIN set! Enter it to confirm';
+        document.getElementById('pin-set-hint').textContent='';
+        updateDots();
+      } else {
+        const stored=D['user-pin']||DEMO_PIN;
+        if(pinEntry===stored){ pinUnlocked=true; hidePinOverlay(); }
+        else {
+          document.getElementById('pin-msg').textContent='Incorrect PIN, try again';
+          document.getElementById('pin-msg').style.color='#EC9CB0';
+          pinEntry=''; updateDots();
+          setTimeout(()=>{ document.getElementById('pin-msg').textContent='Enter your PIN'; document.getElementById('pin-msg').style.color='rgba(255,255,255,0.5)'; },1200);
+        }
+      }
+    },120);
+  }
+}
+
+function switchP(name) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('p-'+name).classList.add('active');
+  document.getElementById('nb-'+name).classList.add('active');
+  if(name==='manifest' && !pinUnlocked){ showPinOverlay(); }
+}
+
+// COLLAGE IMAGES
+function addCollageImage(input){
+  const file=input.files[0]; if(!file) return;
+  const caption=document.getElementById('img-caption-input').value.trim();
+  const reader=new FileReader();
+  reader.onload=e=>{
+    g('collage-images').push({src:e.target.result,caption});
+    renderCollage();
+    document.getElementById('img-caption-input').value='';
+    input.value='';
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderCollage(){
+  const el=document.getElementById('collage-grid'); if(!el) return;
+  const items=g('collage-images');
+  if(!items.length){
+    el.innerHTML=`<div style="border:1.5px dashed var(--bdr);border-radius:12px;padding:24px;text-align:center;color:var(--muted);font-size:13px">Your mood board images appear here.<br>Tap "Add image" to begin.</div>`;
+    return;
+  }
+  // Collage layout: alternate between sizes for organic feel
+  const layouts=[
+    'grid-template-columns:1fr 1fr',
+    'grid-template-columns:2fr 1fr',
+    'grid-template-columns:1fr 2fr',
+    'grid-template-columns:1fr'
+  ];
+  let html='';
+  let i=0;
+  while(i<items.length){
+    const remaining=items.length-i;
+    let cols, take;
+    if(remaining===1){ cols='grid-template-columns:1fr'; take=1; }
+    else if(remaining===2){ cols='grid-template-columns:1fr 1fr'; take=2; }
+    else {
+      const pick=Math.floor(Math.random()*3);
+      if(pick===0){ cols='grid-template-columns:1fr 1fr'; take=2; }
+      else if(pick===1){ cols='grid-template-columns:2fr 1fr'; take=2; }
+      else { cols='grid-template-columns:1fr 2fr'; take=2; }
+    }
+    const rowItems=items.slice(i,i+take);
+    const heights=['120px','140px','110px','130px'];
+    const h=heights[i%heights.length];
+    html+=`<div style="display:grid;${cols};gap:6px;margin-bottom:6px">`;
+    rowItems.forEach((item,ri)=>{
+      html+=`<div class="collage-item" style="height:${h}">
+        <img src="${item.src}" alt="${item.caption||''}">
+        ${item.caption?`<div class="collage-caption">${item.caption}</div>`:''}
+        <button class="collage-del" onclick="removeCollageImg(${i+ri})">✕</button>
+      </div>`;
+    });
+    html+='</div>';
+    i+=take;
+  }
+  el.innerHTML=html;
+}
+
+function removeCollageImg(i){ g('collage-images').splice(i,1); renderCollage(); }
+
+// AFFIRMATIONS
+const affColors=[
+  {bg:'#f6eff4',border:'rgba(236,156,176,0.4)',text:'#464866'},
+  {bg:'#eeeef6',border:'rgba(70,72,102,0.15)',text:'#464866'},
+  {bg:'#fdf0f4',border:'rgba(236,156,176,0.3)',text:'#464866'},
+  {bg:'#f0ecf5',border:'rgba(70,72,102,0.12)',text:'#464866'}
+];
+function renderAffirmations(){
+  const el=document.getElementById('affirmations-grid'); if(!el) return;
+  const items=g('affirmations');
+  el.innerHTML=items.map((item,i)=>{
+    const c=affColors[i%affColors.length];
+    return `<div style="background:${c.bg};border:0.5px solid ${c.border};border-radius:12px;padding:12px;position:relative;min-height:68px;display:flex;align-items:center">
+      <span style="font-family:'Syne',sans-serif;font-size:12px;color:${c.text};line-height:1.4;padding-right:14px">${item}</span>
+      <button onclick="removeAff(${i})" style="position:absolute;top:6px;right:7px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:0">✕</button>
+    </div>`;
+  }).join('');
+}
+function addAffirmation(){
+  const inp=document.getElementById('aff-input'), t=inp.value.trim(); if(!t) return;
+  g('affirmations').push(t); renderAffirmations(); inp.value='';
+}
+function removeAff(i){ g('affirmations').splice(i,1); renderAffirmations(); }
+
+function renderCallins(){
+  const el=document.getElementById('callin-grid'); if(!el) return;
+  el.innerHTML=g('callins').map((item,i)=>`
+    <div style="background:var(--dark);border-radius:20px;padding:6px 12px;display:flex;align-items:center;gap:6px">
+      <span style="font-size:12px;color:white;font-family:'Inter',sans-serif">✨ ${item}</span>
+      <button onclick="removeCallin(${i})" style="background:none;border:none;color:rgba(255,255,255,0.5);cursor:pointer;font-size:11px;padding:0;line-height:1">✕</button>
+    </div>`).join('');
+}
+function addCallin(){
+  const inp=document.getElementById('callin-input'), t=inp.value.trim(); if(!t) return;
+  g('callins').push(t); renderCallins(); inp.value='';
+}
+function removeCallin(i){ g('callins').splice(i,1); renderCallins(); }
+
+function renderManifestNotes(){
+  const el=document.getElementById('manifest-notes'); if(!el) return;
+  el.innerHTML=g('manifest-notes').map((n,i)=>`
+    <div style="background:white;border:0.5px solid var(--bdr);border-radius:11px;padding:11px 13px;margin-bottom:8px;position:relative">
+      <button onclick="removeManifestNote(${i})" style="position:absolute;top:9px;right:11px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px">✕</button>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${new Date(n.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div>
+      <div style="font-size:13px;color:var(--heading);line-height:1.5">${n.text.replace(/\n/g,'<br>')}</div>
+    </div>`).join('');
+}
+function addManifestNote(){
+  const inp=document.getElementById('manifest-note-input'), t=inp.value.trim(); if(!t) return;
+  g('manifest-notes').unshift({date:new Date().toISOString(),text:t});
+  renderManifestNotes(); inp.value='';
+}
+function removeManifestNote(i){ g('manifest-notes').splice(i,1); renderManifestNotes(); }
+
+const seedAffs=['I am safe to leap','I am already whole','Life is happening for me','I am enough, right now'];
+const seedCallins=['Deep rest','Clarity','Community in Doha','A home that feels like mine'];
+D['affirmations']=seedAffs; renderAffirmations();
+D['callins']=seedCallins; renderCallins();
+renderCollage(); renderManifestNotes();
+
+let breathIv=null;
+const breathTechs = {
+  box:      [{n:'Inhale',c:'inhale',t:4},{n:'Hold',c:'hold',t:4},{n:'Exhale',c:'exhale',t:4},{n:'Hold',c:'hold',t:4}],
+  '478':    [{n:'Inhale',c:'inhale',t:4},{n:'Hold',c:'hold',t:7},{n:'Exhale',c:'exhale',t:8}],
+  coherent: [{n:'Inhale',c:'inhale',t:5},{n:'Exhale',c:'exhale',t:5}]
+};
+
+function startBreathTech(e, tech) {
+  e.stopPropagation();
+  const bc=document.getElementById('bc-'+tech);
+  const bl=document.getElementById('bl-'+tech);
+  const bs=document.getElementById('bs-'+tech);
+  if(!bc) return;
+  if(breathIv){ clearInterval(breathIv); breathIv=null; }
+  const phases=breathTechs[tech];
+  let pi=0,ct=0;
+  function tick(){
+    const p=phases[pi];
+    if(ct===0){ bc.className='breath-circle '+p.c; bc.textContent=p.n; }
+    bl.textContent=p.n+' — '+(p.t-ct);
+    ct++;
+    if(ct>=p.t){ ct=0; pi=(pi+1)%phases.length; }
+  }
+  tick(); breathIv=setInterval(tick,1000);
+  bs.textContent='Stop';
+  bs.onclick=(ev)=>{ ev.stopPropagation(); clearInterval(breathIv); breathIv=null; bc.className='breath-circle'; bc.textContent='Begin'; bl.textContent='Press start to begin'; bs.textContent='Start'; bs.onclick=(ev2)=>startBreathTech(ev2,tech); };
+}
+
+function renderDopamine(){
+  const el=document.getElementById('dopamine-list'); if(!el) return;
+  const items=g('dopamine');
+  if(!items.length){ el.innerHTML='<div style="font-size:12px;color:var(--muted);padding:4px 0">Nothing added yet. What genuinely helps you reset?</div>'; return; }
+  el.innerHTML=items.map((item,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--bdr)"><span style="font-size:13px;color:var(--heading)">✦ ${item}</span><button onclick="removeDopamine(event,${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px">✕</button></div>`).join('');
+}
+function addDopamine(e){ e.stopPropagation(); const inp=document.getElementById('dop-input'), t=inp.value.trim(); if(!t) return; g('dopamine').push(t); renderDopamine(); inp.value=''; }
+function removeDopamine(e,i){ e.stopPropagation(); g('dopamine').splice(i,1); renderDopamine(); }
+
+function pickMove(el){
+  document.querySelectorAll('.mv-pill').forEach(p=>p.classList.remove('picked'));
+  el.classList.add('picked');
+  const picked=document.getElementById('move-picked');
+  picked.style.display='block';
+  picked.textContent='✦ ' + el.textContent + ' — go!';
+}
+
+const seedDopamine=['10 minute walk outside','Play one favourite song loud','Make a good coffee','5 mins of sketching or doodling','Cold water on face'];
+D['dopamine']=seedDopamine; renderDopamine();
+
+const now=new Date();
+const dep=new Date('2026-06-20');
+document.getElementById('cnum').textContent=Math.max(0,Math.ceil((dep-now)/(1000*60*60*24)));
+document.getElementById('today-chip').textContent=now.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const h=now.getHours();
+document.getElementById('greeting').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Laura';
+renderNotes(); renderCheckins();
+</script>
+</body>
+</html>
